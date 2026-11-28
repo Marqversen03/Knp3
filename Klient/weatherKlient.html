@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Weather Client</title>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="/weatherKlient.js"></script>
+
+</head>
+
+<body>
+    <h1>Weather Client</h1>
+
+    <p>
+        ID:
+        <input id="id" type="text">
+    </p>
+
+    <p>
+        Date:
+        <input id="date" type="text">
+    </p>
+
+    <p>
+        Time:
+        <input id="time" type="text">
+    </p>
+
+    <p>
+        Place Name:
+        <input id="placename" type="text">
+    </p>
+
+    <p>
+        Latitude:
+        <input id="latitude" type="text">
+    </p>
+
+    <p>
+        Longitude:
+        <input id="longitude" type="text">
+    </p>
+
+    <p>
+        Temp:
+        <input id="temp" type="text">
+    </p>
+
+    <p>
+        Humidity:
+        <input id="humidity" type="text">
+    </p>
+
+    <br>
+
+    <input type="button" value="GET ALL" onclick="getData()">
+
+    <input type="button" value="GET ID" onclick="getDataById()">
+
+    <input type="button" value="GET DATE" onclick="getDataByDate()">
+
+    <input type="button" value="GET THREE" onclick="getThree()">
+
+    <input type="button" value="POST" onclick="postData()">
+
+    <input type="button" value="PUT" onclick="putData()">
+
+    <input type="button" value="DELETE" onclick="deleteData()">
+
+    <br><br>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Place</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Temp</th>
+                <th>Humidity</th>
+            </tr>
+        </thead>
+
+        <tbody id="weatherTableBody">
+        </tbody>
+
+    </table>
+
+</body>
+
+</html>
