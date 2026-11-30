@@ -171,8 +171,8 @@ public:
 			{
 				if(weather.ID == weatherid)
 				{
-					sendMessage("PUT: id = " + std::to_string(weatherid));
 					weather = updatedWeather;
+					sendMessage("PUT: id = " + std::to_string(weatherid));
 					found = true;
 					break;
 				}
@@ -352,14 +352,6 @@ private:
 };
 
 
-
-
-
-
-//=========================*/
-// Router setup
-// TODO later: Add new endpoints for your project (HTTP POST, PUT, etc.) - we will learn gradually in lecture KNP module2
-//=========================*/
 auto server_handler(weatherCollection_t & weathers) //replace book_ .. 
 {
 	auto router = std::make_unique<router_t>();
@@ -460,9 +452,6 @@ auto server_handler(weatherCollection_t & weathers) //replace book_ ..
 	return router;
 }
 
-//=========================*/
-// Main entry point
-//=========================*/
 int main()
 {
 	using namespace std::chrono;
@@ -471,16 +460,10 @@ int main()
 	{
 		weatherCollection_t weather_collection;
 
-		//=========================*/
-		// Run server
-		// IMPORTANT:
-		//   - "0.0.0.0" means server listens on ALL network interfaces.
-		//   - Use Pi's IP + port 8080 to connect from another device.
-		//=========================*/
 		restinio::run(
 			restinio::on_this_thread<traits_t>()
-				.address("0.0.0.0")   // For Pi: allow access from outside
-				.port(8080)           // Default port, change if needed
+				.address("0.0.0.0")   
+				.port(8080)           
 				.request_handler(server_handler(weather_collection))
 				.read_next_http_message_timelimit(10s)
 				.write_http_response_timelimit(1s)

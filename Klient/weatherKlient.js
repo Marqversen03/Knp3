@@ -26,7 +26,7 @@ function makeFrame()
 
 function displayTable(data)
 {
-    const tableBody =document.getElementById("weatherTableBody");
+    const tableBody = document.getElementById("weatherTableBody");
 
     tableBody.innerHTML = "";
 
